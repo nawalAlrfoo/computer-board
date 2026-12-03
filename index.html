@@ -143,10 +143,12 @@ const SH=new Set(C.filter(c=>/^s\d$/.test(c.id)).map(c=>c.id));
 for(const id of SH){const s=by0(id),e=by0('e'+id[1]);e.p=e.p.concat(s.p);}
 function by0(id){return C.find(c=>c.id===id)}
 for(let i=C.length-1;i>=0;i--)if(SH.has(C[i].id))C.splice(i,1);
-for(const c of C)if(['e1','e2','e3','e4','babbage','ada','turing','vn','trio','hopper','comp'].includes(c.id))c.x-=150;
+const BW=1200,BH=1190;
+const POS={t:[450,24],e1:[470,150],babbage:[790,158],ada:[960,158],e2:[470,300],turing:[790,308],e3:[470,450],vn:[790,458],e4:[470,600],trio:[790,602],hopper:[270,608],comp:[90,608],e5:[470,750],os:[790,758],e6:[470,900],jobs:[790,870],gates:[960,870],win:[960,960],cpu:[270,870],pc:[270,960],e7:[470,1080],tbl:[790,1088],www:[960,1088],hinton:[270,1088]};
+for(const c of C){const q=POS[c.id];if(q){c.x=q[0];c.y=q[1]}if(c.k==='era')c.w=260}
 {const pc=by0('pc');pc.k='con';pc.en='PC';}
 const L=[['s1','e1'],['e1','babbage'],['e1','ada'],['s2','e2'],['e2','turing'],['s3','e3'],['e3','vn'],['s4','e4'],['e4','trio'],['e4','hopper'],['hopper','comp'],['s5','e5'],['e5','os'],['s6','e6'],['e6','cpu'],['e6','pc'],['e6','jobs'],['e6','gates'],['gates','win'],['s7','e7'],['e7','tbl'],['tbl','www'],['e7','hinton']].filter(l=>!SH.has(l[0])&&!SH.has(l[1]));
-const A=[['e1','e2'],['e2','e3'],['e3','e4'],['e5','e6'],['e6','e7']];
+const A=[['e1','e2'],['e2','e3'],['e3','e4'],['e4','e5'],['e5','e6'],['e6','e7']];
 const by=Object.fromEntries(C.map(c=>[c.id,c]));
 const ctr=c=>[c.x+c.w/2,c.y+c.h/2];
 const tag={sh:'<span class="tg">شرح</span>',con:'<span class="tg c">مفهوم</span>'};
@@ -161,10 +163,11 @@ return `${tag.sh}${c.bin?' <bdi style="font-size:11px;color:#C2410C">01000001</b
 const board=document.getElementById('board');
 const lines=L.map(([a,b])=>{const[p,q]=ctr(by[a]),[r,s]=ctr(by[b]);return `M${p} ${q}L${r} ${s}`}).join('');
 const arrows=A.map(([a,b])=>{const u=by[a],v=by[b],x=u.x+u.w/2;return `M${x} ${u.y+u.h+6}V${v.y-12}`}).join('');
-board.innerHTML=`<svg width="1536" height="756" viewBox="0 0 1536 756" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9" marker-end="url(#ah)"><path d="${arrows}"/><path d="M290 690C560 760 760 20 990 100" stroke-dasharray="2 12"/></g><path d="${lines}" stroke="#B42318" stroke-width="2" fill="none"/></svg>`+C.map(c=>`<button type="button" class="cd ${c.k==='trio'?'':c.k}" data-id="${c.id}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px" aria-label="${c.h1}${c.en?' '+c.en:''}">${face(c)}</button>`).join('');
+board.innerHTML=`<svg width="${BW}" height="${BH}" viewBox="0 0 ${BW} ${BH}" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9" marker-end="url(#ah)"><path d="${arrows}"/></g><path d="${lines}" stroke="#B42318" stroke-width="2" fill="none"/></svg>`+C.map(c=>`<button type="button" class="cd ${c.k==='trio'?'':c.k}" data-id="${c.id}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px" aria-label="${c.h1}${c.en?' '+c.en:''}">${face(c)}</button>`).join('');
 document.getElementById('tl').innerHTML=C.filter(c=>c.k==='era').map(c=>`<li><button type="button" data-id="${c.id}"><span class="num">${c.n}</span><span><b>${c.h1}</b><small>${c.yr}</small></span></button></li>`).join('');
 const view=document.getElementById('view'),stage=document.getElementById('stage');
-const fit=()=>{const w=view.clientWidth,s=Math.max(w/1536,.52);board.style.transform=`scale(${s})`;stage.style.width=1536*s+'px';stage.style.height=756*s+'px'};
+board.style.width=BW+'px';board.style.height=BH+'px';
+const fit=()=>{const w=view.clientWidth,s=Math.max(Math.min(w/BW,1),.5);board.style.transform=`scale(${s})`;stage.style.width=BW*s+'px';stage.style.height=BH*s+'px';stage.style.margin=w>BW*s?'0 auto':''};
 const ro=new ResizeObserver(fit);ro.observe(view);fit();
 const dlg=document.getElementById('dlg');let cur=null;
 const nbr=id=>L.filter(l=>l.includes(id)).map(l=>l[0]===id?l[1]:l[0]);
