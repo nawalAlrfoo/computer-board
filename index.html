@@ -99,13 +99,16 @@ dialog::backdrop{background:rgba(10,20,30,.7)}
 <dialog id="dlg" aria-labelledby="dt"><div class="fl"><div class="fi" id="fi"><div class="fa fr" id="fr"></div><div class="fa bk" id="bkf"><div class="bh" id="bh"></div><div class="bb" id="bb"></div><div class="bf" id="bf"></div></div></div></div><div class="ctl"><button type="button" id="ff">اقلب البطاقة</button><button type="button" class="x" id="dx">إغلاق</button></div></dialog>
 
 <footer class="band" style="padding-top:0"><div class="wrap" style="border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:14px">
-الصور على البطاقات تخيلية: ظل عام مع رمز لإنجاز كل شخصية. لوحة كلية تكنولوجيا المعلومات، جامعة الطفيلة التقنية.
+صور الشخصيات تُعرض من مجلد photos، وتظهر صورة تخيلية مكان أي صورة غير موجودة. لوحة كلية تكنولوجيا المعلومات، جامعة الطفيلة التقنية.
 </div></footer>
 
 <script>
 {
 const B=t=>`<bdi>${t}</bdi>`;
 const sil=(f,s)=>`<svg width="${s||40}" height="${(s||40)*1.15}" viewBox="0 0 100 115" aria-hidden="true"><rect width="100" height="115" rx="10" fill="#E8EEF6"/>${f?'<circle cx="50" cy="18" r="10" fill="#1E3A5F"/>':''}<circle cx="50" cy="42" r="20" fill="#1E3A5F"/><path d="M14 115C14 84 32 70 50 70C68 70 86 84 86 115Z" fill="#1E3A5F"/></svg>`;
+const PH={babbage:'babbage',ada:'ada-lovelace',turing:'turing',vn:'von-neumann',shockley:'shockley',bardeen:'bardeen',brattain:'brattain',hopper:'hopper',jobs:'jobs',gates:'gates',tbl:'berners-lee',hinton:'hinton'};
+const ph=(id,f,s,alt)=>`<span style="position:relative;display:inline-block;width:${s}px;height:${Math.round(s*1.15)}px;flex:none">${sil(f,s)}<img src="photos/${PH[id]}.jpg" alt="${alt||''}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:${Math.max(4,s/10)}px" onerror="this.remove()"></span>`;
+const TRIO=[['shockley','وليام شوكلي'],['bardeen','جون باردين'],['brattain','والتر براتين']];
 const C=[
 {id:'t',k:'ttl',x:30,y:22,w:300,h:96,h1:'تطور الحاسوب',en:'Computer Development',p:['رحلة الحاسوب من آلات التروس في القرن السابع عشر حتى الذكاء الاصطناعي اليوم، مقسّمة إلى سبع مراحل. كل مرحلة لها بطاقة شرح، وشخصيات صنعتها، ومفاهيم تقنية وُلدت فيها.']},
 {id:'e1',k:'era',n:1,x:210,y:150,w:230,h:78,h1:'الآلات الميكانيكية وأسس الحوسبة',yr:'1642 – منتصف القرن 19',p:['قبل الكهرباء كانت الحسابات تتم بآلات من التروس والعجلات، ومن هنا بدأت فكرة الآلة التي تنفّذ أوامر مكتوبة مسبقاً.']},
@@ -155,8 +158,8 @@ const tag={sh:'<span class="tg">شرح</span>',con:'<span class="tg c">مفهو�
 const face=c=>{
 if(c.k==='ttl')return `<span class="h" style="font-size:30px;text-align:center">${c.h1}</span><span style="display:block;text-align:center;direction:ltr;opacity:.9">${c.en}</span>`;
 if(c.k==='era')return `<span class="k">المرحلة ${c.n}</span><span class="h">${c.h1}</span>`;
-if(c.k==='per')return `${sil(c.f)}<span><span class="h" style="font-size:14px">${c.h1}</span><span class="e">${c.en.split(' ').slice(-1)}</span></span>`;
-if(c.k==='trio')return `<span style="display:flex;gap:4px;justify-content:center">${sil(0,30)+sil(0,30)+sil(0,30)}</span><span class="h" style="font-size:12px;text-align:center">${c.h1}</span>`;
+if(c.k==='per')return `${ph(c.id,c.f,40,c.h1)}<span><span class="h" style="font-size:14px">${c.h1}</span><span class="e">${c.en.split(' ').slice(-1)}</span></span>`;
+if(c.k==='trio')return `<span style="display:flex;gap:4px;justify-content:center">${TRIO.map(t=>ph(t[0],0,30,t[1])).join('')}</span><span class="h" style="font-size:12px;text-align:center">${c.h1}</span>`;
 if(c.k==='con')return `${tag.con}<span class="h" style="font-size:16px">${c.h1==='نظام'?'':c.h1+' '}<bdi>${c.en}</bdi></span>`;
 return `${tag.sh}${c.bin?' <bdi style="font-size:11px;color:#C2410C">01000001</bdi>':''}${c.id==='pc'?`<span class="h" style="font-size:14px">${c.h1}</span>`:'<span class="ln"></span><span class="ln" style="width:70%"></span>'}`;
 };
@@ -176,7 +179,7 @@ const fi=document.getElementById('fi'),fr=document.getElementById('fr'),bkf=docu
 const flip=on=>{fi.classList.toggle('on',on);fr.inert=on;bkf.inert=!on;document.getElementById('ff').textContent=on?'الوجه الأمامي':'اقلب البطاقة'};
 let ft=0;
 const open=id=>{const c=by[id];cur=id;clearTimeout(ft);
-const pic=c.k==='per'?sil(c.f,140):c.k==='trio'?sil(0,90)+sil(0,90)+sil(0,90):'';
+const pic=c.k==='per'?ph(c.id,c.f,140,c.h1):c.k==='trio'?TRIO.map(t=>ph(t[0],0,90,t[1])).join(''):'';
 const nv=c.k==='era'||c.k==='ttl';
 fr.className='fa fr'+(nv?' nv':'');
 fr.innerHTML=(c.k==='era'?`<span class="tg" style="background:var(--clay);color:#fff;font-size:15px">المرحلة ${c.n} من 7</span>`:c.k==='con'?'<span class="tg c" style="font-size:15px">مفهوم</span>':c.k==='per'||c.k==='trio'?'<span class="tg p" style="font-size:15px">شخصية</span>':'')+(pic?`<div style="display:flex;gap:6px;justify-content:center">${pic}</div>`:'')+`<h3 id="dt">${nm(c)}</h3>${c.en&&c.id!=='win'?`<div class="en">${c.en}</div>`:''}${c.yr?`<div class="yr">${c.yr}</div>`:''}<span class="tip">اضغط على البطاقة لتقرأ ما على ظهرها</span>`;
