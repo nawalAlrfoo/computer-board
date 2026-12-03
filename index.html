@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تطور الحاسوب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly faculty notice board, clear and warm.
+   IDEA: the real teal pin board in the IT faculty corridor.
+   PICTURE: the board itself, cards pinned with red pins and joined by red string; tap a card to read it.
+   COLOUR and TYPE: teal board, navy era cards, red pins and string; Cairo throughout.
+   LAYOUT: modest title, the board as the first screen, then the timeline and a short how-to. */
+:root{color-scheme:light dark;--bg:light-dark(#F2F1EE,#121417);--ink:light-dark(#1F2430,#E9EDF3);--mute:light-dark(#4A5468,#A9B3C2);--panel:light-dark(#ffffff,#1C2028);--line:light-dark(#D9DCE2,#2E3440);--navy:#1E3A5F;--teal:#17909E;--red:#D92D20;--clay:#C2410C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+bdi{color:var(--navy);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:12px}
+h1{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.1;text-wrap:balance;font-weight:800}
+.sub{margin:6px 0 0;color:var(--mute);font-size:17px;max-width:62ch}
+</style>
+<header class="band"><div class="wrap">
+<h1>لوحة تطور الحاسوب</h1>
+<p class="sub">من التروس الميكانيكية إلى الذكاء الاصطناعي، في سبع مراحل. اضغط على أي بطاقة لتقرأ شرحها كاملاً.</p>
+</div></header>
+
+<style>
+.frame{border:clamp(6px,1.2vw,14px) solid light-dark(#FBFBFA,#D8DADD);box-shadow:0 6px 24px rgba(0,0,0,.22);background:#111;padding:clamp(3px,.5vw,6px)}
+.view{overflow-x:auto;overflow-y:hidden;background:var(--teal)}
+.stage{position:relative}
+.board{position:absolute;top:0;right:0;width:1536px;height:756px;transform-origin:top right;background:radial-gradient(ellipse at 30% 20%,#1EA3B2,transparent 60%),var(--teal)}
+.board svg{position:absolute;inset:0}
+.cd{position:absolute;border:0;margin:0;border-radius:5px;background:#fff;color:#1F2430;box-shadow:0 3px 7px rgba(0,0,0,.3);padding:8px 10px;font:inherit;text-align:right;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.cd:hover,.cd:focus-visible{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 8px 14px rgba(0,0,0,.35);outline:3px solid #FFD58A;outline-offset:2px}
+.cd::before{content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:inset -2px -2px 0 rgba(0,0,0,.25),0 2px 2px rgba(0,0,0,.35)}
+.cd.era,.cd.ttl{background:var(--navy);color:#fff}
+.cd .k{display:block;font-size:11px;color:#FCD9C4}
+.cd .h{display:block;font-size:15px;font-weight:800;line-height:1.3}
+.cd .e{display:block;font-size:11px;color:var(--navy);font-weight:600;direction:ltr;text-align:right}
+.cd.per{display:flex;align-items:center;gap:8px}
+.tg{display:inline-block;padding:0 8px;border-radius:99px;font-size:11px;font-weight:700;background:#E8EEF6;color:var(--navy)}
+.tg.c{background:#E6F2EC;color:#166534}.tg.p{background:#FDEBDD;color:#9A3412}
+.ln{display:block;height:5px;border-radius:3px;background:#D5DAE2;margin-top:6px}
+.hint{margin:10px 0 0;color:var(--mute);font-size:14px}
+@media(min-width:900px){.hint.m{display:none}}
+</style>
+<section class="band" style="padding-top:8px"><div class="wrap">
+<div class="frame"><div class="view" id="view"><div class="stage" id="stage"><div class="board" id="board" aria-label="اللوحة: بطاقات مثبتة بالدبابيس ومربوطة بالخيوط"></div></div></div></div>
+<p class="hint m">على الجوال: اسحب اللوحة يميناً ويساراً لترى كل البطاقات.</p>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.tl button{width:100%;min-height:72px;display:flex;gap:12px;align-items:center;text-align:right;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.tl button:hover,.tl button:focus-visible{border-color:var(--clay);outline:none}
+.tl .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:800}
+.tl b{display:block;font-size:16px;line-height:1.35}.tl small{color:var(--mute);font-size:14px}
+h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.15}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>الخط الزمني</h2>
+<ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:88vh;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,20,30,.55)}
+.dh{display:flex;gap:16px;align-items:center;padding:20px 22px 12px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:26px;line-height:1.2}.dh .en{direction:ltr;text-align:right;color:var(--navy);font-weight:700}
+.dh .yr{color:var(--mute);font-size:15px}
+.db{padding:6px 22px 8px;overflow:auto}.db p{margin:10px 0}
+.df{display:flex;justify-content:space-between;gap:10px;padding:12px 22px 18px}
+.df button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.df .x{background:var(--navy);border-color:var(--navy);color:#fff}
+.db bdi,.dh .en,.dh bdi{color:light-dark(#1E3A5F,#9CC3F0)}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh" id="dh"></div><div class="db" id="db"></div><div class="df"><div id="dl" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"></div><button type="button" class="x" id="dx">إغلاق</button></div></dialog>
+
+<footer class="band" style="padding-top:0"><div class="wrap" style="border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:14px">
+الصور على البطاقات تخيلية: ظل عام مع رمز لإنجاز كل شخصية. لوحة كلية تكنولوجيا المعلومات، جامعة الطفيلة التقنية.
+</div></footer>
+
+<script>
+{
+const B=t=>`<bdi>${t}</bdi>`;
+const sil=(f,s)=>`<svg width="${s||40}" height="${(s||40)*1.15}" viewBox="0 0 100 115" aria-hidden="true"><rect width="100" height="115" rx="10" fill="#E8EEF6"/>${f?'<circle cx="50" cy="18" r="10" fill="#1E3A5F"/>':''}<circle cx="50" cy="42" r="20" fill="#1E3A5F"/><path d="M14 115C14 84 32 70 50 70C68 70 86 84 86 115Z" fill="#1E3A5F"/></svg>`;
+const C=[
+{id:'t',k:'ttl',x:30,y:22,w:300,h:96,h1:'تطور الحاسوب',en:'Computer Development',p:['رحلة الحاسوب من آلات التروس في القرن السابع عشر حتى الذكاء الاصطناعي اليوم، مقسّمة إلى سبع مراحل. كل مرحلة لها بطاقة شرح، وشخصيات صنعتها، ومفاهيم تقنية وُلدت فيها.']},
+{id:'e1',k:'era',n:1,x:210,y:150,w:230,h:78,h1:'الآلات الميكانيكية وأسس الحوسبة',yr:'1642 – منتصف القرن 19',p:['قبل الكهرباء كانت الحسابات تتم بآلات من التروس والعجلات، ومن هنا بدأت فكرة الآلة التي تنفّذ أوامر مكتوبة مسبقاً.']},
+{id:'s1',k:'sh',x:30,y:160,w:140,h:60,h1:'شرح المرحلة 1',p:[`صمّم ${B('Blaise Pascal')} سنة 1642 آلة للجمع والطرح اسمها ${B('Pascaline')}، وطوّر ${B('Leibniz')} آلة تضرب وتقسم.`,`سنة 1804 اخترع ${B('Joseph Jacquard')} نولاً يُبرمَج بالبطاقات المثقّبة ${B('punched cards')}، ومنها جاءت فكرة أن الآلة تنفّذ أوامر مكتوبة مسبقاً: جوهر البرمجة.`]},
+{id:'babbage',k:'per',x:480,y:130,w:150,h:64,h1:'تشارلز بابيج',en:'Charles Babbage',yr:'1791 – 1871 · إنجلترا · أبو الحاسوب',p:[`صمّم سنة 1822 ${B('Difference Engine')} لحساب الجداول، ثم سنة 1837 ${B('Analytical Engine')} التي فيها ${B('Store')} للتخزين (الذاكرة) و${B('Mill')} للحساب (المعالج) وبطاقات مثقّبة للإدخال.`,'لم تُبنَ آلاته في حياته، لكن متحف العلوم في لندن بنى إحداها سنة 1991 من مخططاته، واشتغلت فعلاً.']},
+{id:'ada',k:'per',f:1,x:480,y:215,w:150,h:64,h1:'آدا لوفليس',en:'Ada Lovelace',yr:'1815 – 1852 · إنجلترا · أول مبرمِجة',p:[`رياضية وابنة الشاعر ${B('Lord Byron')}. سنة 1843 كتبت ملاحظات على ${B('Analytical Engine')}، منها خطوات لحساب أعداد ${B('Bernoulli')} تُعدّ أول برنامج حاسوبي.`,`توقّعت أن الآلة ستتعامل يوماً مع الموسيقى والرموز لا الأرقام فقط، وسُمّيت لغة ${B('Ada')} باسمها.`]},
+{id:'e2',k:'era',n:2,x:210,y:310,w:230,h:78,h1:'الأسس النظرية والحواسيب الكهروميكانيكية',yr:'1936 – 1944',p:['صار للحاسوب نظرية رياضية، وظهرت أول حواسيب قابلة للبرمجة تعمل بالمرحّلات الكهربائية.']},
+{id:'s2',k:'sh',bin:1,x:30,y:320,w:140,h:60,h1:'شرح المرحلة 2: صفر وواحد',p:[`سنة 1937 أثبت ${B('Claude Shannon')} أن دوائر المرحّلات ${B('relays')} تطبّق منطق ${B('Boole')} (${B('AND, OR, NOT')}). وظهرت حواسيب مثل ${B('Z3')} للألماني ${B('Konrad Zuse')} سنة 1941 و${B('Harvard Mark I')} سنة 1944.`,`النظام الثنائي ${B('Binary')}: الحاسوب لا يفهم إلا حالتين، تيار يمرّ (1) أو لا يمرّ (0). كل خانة اسمها ${B('bit')}، وكل 8 خانات ${B('byte')}. مثال: الحرف ${B('A')} يُخزَّن ${B('01000001')}، وهو الرقم 65 في جدول ${B('ASCII')}.`]},
+{id:'turing',k:'per',x:480,y:310,w:150,h:64,h1:'آلان تورنغ',en:'Alan Turing',yr:'1912 – 1954 · بريطانيا · أبو علم الحاسوب',p:[`سنة 1936 وصف آلة خيالية اسمها ${B('Turing Machine')}: شريط من الخانات ورأس يقرأ ويكتب حسب قواعد، فكرة بسيطة تقدر تمثّل أي حاسوب.`,`ساهم في الحرب العالمية الثانية بفكّ شيفرة ${B('Enigma')} الألمانية، واقترح سنة 1950 ${B('Turing Test')} لمعرفة إن كانت الآلة تقدر تحاور كالإنسان.`]},
+{id:'e3',k:'era',n:3,x:210,y:460,w:230,h:78,h1:'الصمامات المفرغة',yr:'1945 – 1956 · الجيل الأول',p:[`أول حواسيب إلكترونية بالكامل، تعمل بالصمامات المفرغة ${B('Vacuum Tubes')}.`]},
+{id:'s3',k:'sh',x:30,y:470,w:140,h:60,h1:'شرح المرحلة 3',p:['الصمام المفرغ أنبوب زجاجي يتحكّم بمرور الكهرباء، فيعمل كمفتاح إلكتروني (0 أو 1) أسرع من المرحّل بآلاف المرات.',`أشهر حواسيبه ${B('ENIAC')} (1945): نحو 18,000 صمام، ووزن قرابة 27 طناً، ويملأ غرفة كاملة. الصمامات تسخن وتحترق باستمرار، وسنة 1951 ظهر ${B('UNIVAC I')} من أوائل الحواسيب التجارية.`]},
+{id:'vn',k:'per',x:480,y:460,w:150,h:64,h1:'جون فون نيومان',en:'John von Neumann',yr:'1903 – 1957 · هنغاريا / أمريكا · معمارية الحاسوب',p:[`عالم رياضيات وصف سنة 1945 طريقة لتنظيم الحاسوب صارت تُعرف باسمه: ${B('von Neumann architecture')}.`,`فكرتها ${B('stored program')}: البرنامج والبيانات في الذاكرة نفسها. وتتكوّن من ${B('CPU')} (وحدة حساب ${B('ALU')} ووحدة تحكم ${B('Control Unit')})، وذاكرة ${B('Memory')}، ووحدات إدخال وإخراج ${B('I/O')}. ومعظم حواسيب اليوم مبنية عليها.`]},
+{id:'e4',k:'era',n:4,x:210,y:610,w:230,h:78,h1:'الترانزستور: الثورة',yr:'1947 – 1964 · الجيل الثاني',p:['حواسيب أصغر وأسرع وأرخص بفضل الترانزستور.']},
+{id:'s4',k:'sh',x:30,y:620,w:140,h:60,h1:'شرح المرحلة 4',p:[`سنة 1947 اخترع علماء في ${B('Bell Labs')} الترانزستور: قطعة صغيرة من مادة شبه موصلة ${B('semiconductor')} تقوم بعمل الصمام نفسه.`,`لكنه أصغر وأسرع وأرخص ولا يسخن ولا يحترق بسهولة. وظهرت معه لغات عالية المستوى مثل ${B('FORTRAN')} (1957) و${B('COBOL')} (1959).`]},
+{id:'trio',k:'trio',x:480,y:590,w:170,h:74,h1:'شوكلي · باردين · براتين',en:'Shockley · Bardeen · Brattain',yr:'مخترعو الترانزستور',p:[`عملوا في ${B('Bell Labs')}. صنع باردين وبراتين أول ترانزستور في ديسمبر 1947، وطوّر شوكلي بعدها ${B('junction transistor')}.`,`نالوا معاً جائزة ${B('Nobel')} في الفيزياء سنة 1956، وباردين الوحيد الذي فاز بنوبل الفيزياء مرتين (1956 و1972). وأسّس شوكلي شركة لأشباه الموصلات في كاليفورنيا سنة 1956 فكانت بداية ${B('Silicon Valley')}.`]},
+{id:'hopper',k:'per',f:1,x:480,y:680,w:150,h:64,h1:'غريس هوبر',en:'Grace Hopper',yr:'1906 – 1992 · أمريكا · رائدة المترجمات',p:[`عالمة رياضيات وأميرال في البحرية الأمريكية، برمجت ${B('Harvard Mark I')}. سنة 1952 طوّرت ${B('A-0')} من أوائل الـ ${B('compilers')}، وكانت لغتها ${B('FLOW-MATIC')} أساساً للغة ${B('COBOL')}.`,`اشتهرت بقصة الـ ${B('bug')}: سنة 1947 وجد فريقها فراشة عالقة في حاسوب ${B('Mark II')} سبّبت عطلاً.`]},
+{id:'comp',k:'con',x:680,y:680,w:140,h:64,h1:'المترجم',en:'Compiler',p:[`برنامج يحوّل الكود المكتوب بلغة يفهمها الإنسان مثل ${B('C++')} إلى ${B('machine code')} من أصفار وآحاد، ويترجم البرنامج كاملاً قبل تشغيله.`,`بالمقابل الـ ${B('interpreter')} يترجم وينفّذ سطراً سطراً مثل ${B('Python')}. ومن أمثلة الـ ${B('compiler')}: ${B('g++')}.`]},
+{id:'e5',k:'era',n:5,x:1000,y:110,w:230,h:78,h1:'الدارات المتكاملة',yr:'1958 – 1971 · الجيل الثالث',p:[`آلاف الترانزستورات على شريحة واحدة ${B('Integrated Circuits')}.`]},
+{id:'s5',k:'sh',x:840,y:40,w:140,h:60,h1:'شرح المرحلة 5',p:[`وُضعت الترانزستورات وباقي القطع على شريحة صغيرة واحدة ${B('chip')}. صنع ${B('Jack Kilby')} أول دارة متكاملة سنة 1958، وطوّر ${B('Robert Noyce')} نسخة من السيليكون سنة 1959.`,`سنة 1965 لاحظ ${B('Gordon Moore')} أن عدد الترانزستورات على الشريحة يتضاعف تقريباً كل سنتين: ${B("Moore's Law")}. وبدأ الناس يستخدمون الحاسوب بلوحة مفاتيح وشاشة، وظهرت أنظمة التشغيل.`]},
+{id:'os',k:'con',x:840,y:150,w:140,h:64,h1:'نظام التشغيل',en:'OS',p:[`البرنامج الأساسي الذي يدير الجهاز، وسيط بين المستخدم وبرامجه من جهة والعتاد ${B('hardware')} من جهة أخرى.`,`مهامه: إدارة العمليات ${B('processes')} والذاكرة ${B('memory')} والملفات ${B('files')} والأجهزة ${B('devices')}، وتقديم واجهة للمستخدم. من أشهرها ${B('UNIX')} (1969) الذي جاءت منه أفكار ${B('Linux')} و${B('macOS')} و${B('Android')}، و${B('Windows')}.`]},
+{id:'e6',k:'era',n:6,x:1000,y:330,w:230,h:78,h1:'المعالجات الدقيقة والحواسيب الشخصية',yr:'1971 – التسعينيات · الجيل الرابع',p:['الحاسوب يدخل البيت والمكتب.']},
+{id:'s6',k:'sh',x:840,y:330,w:140,h:60,h1:'شرح المرحلة 6',p:[`سنة 1971 أطلقت ${B('Intel')} المعالج ${B('4004')}، أول ${B('microprocessor')} تجاري: معالج كامل على شريحة واحدة فيها نحو 2,300 ترانزستور.`,`فصار الحاسوب شخصياً: ${B('Apple II')} سنة 1977، ثم ${B('IBM PC')} سنة 1981، ثم ${B('Macintosh')} سنة 1984 بواجهة رسومية وفأرة.`]},
+{id:'cpu',k:'con',x:840,y:420,w:140,h:64,h1:'المعالج',en:'CPU',p:[`«عقل» الحاسوب، ينفّذ التعليمات بدورة متكررة: ${B('fetch')} جلب التعليمة، ثم ${B('decode')} فهمها، ثم ${B('execute')} تنفيذها.`,`أجزاؤه: ${B('ALU')} للعمليات الحسابية والمنطقية، و${B('Control Unit')} لتنظيم العمل، و${B('Registers')} ذاكرة صغيرة سريعة جداً. تُقاس سرعته بالـ ${B('GHz')}، وفيه اليوم عدة أنوية ${B('cores')}.`]},
+{id:'pc',k:'sh',x:840,y:510,w:140,h:64,h1:'أول حاسوب شخصي',p:[`لا يوجد جواب واحد! يعتبر ${B('Computer History Museum')} أن ${B('Kenbak-1')} (1971) أول حاسوب شخصي، لكن بيع منه عدد قليل جداً.`,`الشرارة الحقيقية كانت ${B('Altair 8800')} سنة 1975، وكتب له بيل غيتس و${B('Paul Allen')} لغة ${B('BASIC')}. بعده جاء ${B('Apple II')} (1977) جاهزاً للاستخدام مباشرة.`]},
+{id:'jobs',k:'per',x:1270,y:250,w:150,h:64,h1:'ستيف جوبز',en:'Steve Jobs',yr:'1955 – 2011 · أمريكا · Apple',p:[`أسّس ${B('Apple')} سنة 1976 مع صديقه ${B('Steve Wozniak')} الذي صمّم ${B('Apple I')} و${B('Apple II')}، بينما ركّز جوبز على الفكرة والتصميم والتسويق.`,`سنة 1984 أطلق ${B('Macintosh')} بواجهة رسومية وفأرة، ثم قاد إطلاق ${B('iPod')} (2001) و${B('iPhone')} (2007).`]},
+{id:'gates',k:'per',x:1270,y:340,w:150,h:64,h1:'بيل غيتس',en:'Bill Gates',yr:'وُلد 1955 · أمريكا · Microsoft',p:[`أسّس ${B('Microsoft')} سنة 1975 مع ${B('Paul Allen')}، وبدأت بكتابة لغة ${B('BASIC')} لحاسوب ${B('Altair 8800')}.`,`سنة 1981 قدّمت ${B('MS-DOS')} لحاسوب ${B('IBM PC')}، ثم أطلقت ${B('Windows')} سنة 1985 فصار نظامها على معظم الحواسيب الشخصية.`]},
+{id:'win',k:'con',x:1270,y:440,w:150,h:64,h1:'نظام',en:'Windows',p:[`نظام تشغيل من ${B('Microsoft')} بواجهة رسومية ${B('GUI')}: نوافذ وأيقونات وقوائم بالفأرة بدل كتابة الأوامر كما في ${B('MS-DOS')}.`,`أبرز محطاته: ${B('Windows 1.0')} (1985)، ثم ${B('Windows 95')} مع زر ${B('Start')} وشريط المهام، وصولاً إلى ${B('Windows 10')} و${B('Windows 11')}.`]},
+{id:'e7',k:'era',n:7,x:1000,y:560,w:230,h:78,h1:'الشبكات والحوسبة المحمولة والذكاء الاصطناعي',yr:'التسعينيات – اليوم · الجيل الخامس',p:['حاسوب متصل في كل جيب، وآلات تتعلّم.']},
+{id:'s7',k:'sh',x:840,y:620,w:140,h:60,h1:'شرح المرحلة 7',p:[`الشبكات: بدأت بـ ${B('ARPANET')} سنة 1969، وصار الإنترنت عالمياً بعد ${B('TCP/IP')} سنة 1983، وانتشر مع الويب في التسعينيات.`,`الحوسبة المحمولة: من الـ ${B('laptop')} إلى الهاتف الذكي (${B('iPhone')} 2007 و${B('Android')} 2008)، ومعها ${B('cloud computing')}.`,`الذكاء الاصطناعي: آلات تتعلّم من البيانات، قفز مع ${B('deep learning')} سنة 2012 ثم مع ${B('generative AI')} مثل ${B('ChatGPT')} أواخر 2022.`]},
+{id:'tbl',k:'per',x:1270,y:550,w:150,h:64,h1:'تيم بيرنرز-لي',en:'Tim Berners-Lee',yr:'وُلد 1955 · بريطانيا · مخترع الويب',p:[`اقترح سنة 1989 أثناء عمله في ${B('CERN')} نظاماً لربط المستندات عبر الإنترنت وسمّاه ${B('World Wide Web')}.`,`كتب أول متصفح وأول خادم، ووضع ${B('HTML')} و${B('HTTP')} و${B('URL')}. أُطلق أول موقع سنة 1991، وجعل الويب مجانياً للجميع دون براءة اختراع.`]},
+{id:'www',k:'con',x:1270,y:640,w:150,h:64,h1:'الويب',en:'WWW',p:[`الإنترنت هو الشبكة نفسها، أما الويب فخدمة تعمل فوقها: صفحات مرتبطة ببعضها بروابط ${B('hyperlinks')}.`,`عندما تكتب عنواناً ${B('URL')} في المتصفح، يرسل طلب ${B('HTTP')} إلى الخادم ${B('server')}، فيرد بصفحة ${B('HTML')} يعرضها لك.`]},
+{id:'hinton',k:'per',x:1000,y:670,w:150,h:64,h1:'جيفري هينتون',en:'Geoffrey Hinton',yr:'وُلد 1947 · بريطانيا / كندا · عرّاب الذكاء الاصطناعي',p:[`آمن لعقود بالشبكات العصبية ${B('neural networks')} حين تخلّى عنها كثيرون، وساهم سنة 1986 في نشر خوارزمية ${B('backpropagation')}.`,`سنة 2012 فاز فريقه بشبكة ${B('AlexNet')} فانطلقت ثورة ${B('deep learning')}. نال ${B('Turing Award')} سنة 2018 و${B('Nobel')} الفيزياء سنة 2024.`]}
+];
+const L=[['s1','e1'],['e1','babbage'],['e1','ada'],['s2','e2'],['e2','turing'],['s3','e3'],['e3','vn'],['s4','e4'],['e4','trio'],['e4','hopper'],['hopper','comp'],['s5','e5'],['e5','os'],['s6','e6'],['e6','cpu'],['e6','pc'],['e6','jobs'],['e6','gates'],['gates','win'],['s7','e7'],['e7','tbl'],['tbl','www'],['e7','hinton']];
+const A=[['e1','e2'],['e2','e3'],['e3','e4'],['e5','e6'],['e6','e7']];
+const by=Object.fromEntries(C.map(c=>[c.id,c]));
+const ctr=c=>[c.x+c.w/2,c.y+c.h/2];
+const tag={sh:'<span class="tg">شرح</span>',con:'<span class="tg c">مفهوم</span>'};
+const face=c=>{
+if(c.k==='ttl')return `<span class="h" style="font-size:30px;text-align:center">${c.h1}</span><span style="display:block;text-align:center;direction:ltr;opacity:.9">${c.en}</span>`;
+if(c.k==='era')return `<span class="k">المرحلة ${c.n}</span><span class="h">${c.h1}</span>`;
+if(c.k==='per')return `${sil(c.f)}<span><span class="h" style="font-size:14px">${c.h1}</span><span class="e">${c.en.split(' ').slice(-1)}</span></span>`;
+if(c.k==='trio')return `<span style="display:flex;gap:4px;justify-content:center">${sil(0,30)+sil(0,30)+sil(0,30)}</span><span class="h" style="font-size:12px;text-align:center">${c.h1}</span>`;
+if(c.k==='con')return `${tag.con}<span class="h" style="font-size:16px">${c.h1==='نظام'?'':c.h1+' '}<bdi>${c.en}</bdi></span>`;
+return `${tag.sh}${c.bin?' <bdi style="font-size:11px;color:#C2410C">01000001</bdi>':''}${c.id==='pc'?`<span class="h" style="font-size:14px">${c.h1}</span>`:'<span class="ln"></span><span class="ln" style="width:70%"></span>'}`;
+};
+const board=document.getElementById('board');
+const lines=L.map(([a,b])=>{const[p,q]=ctr(by[a]),[r,s]=ctr(by[b]);return `M${p} ${q}L${r} ${s}`}).join('');
+const arrows=A.map(([a,b])=>{const u=by[a],v=by[b],x=u.x+u.w/2;return `M${x} ${u.y+u.h+6}V${v.y-12}`}).join('');
+board.innerHTML=`<svg width="1536" height="756" viewBox="0 0 1536 756" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9" marker-end="url(#ah)"><path d="${arrows}"/><path d="M440 700C640 760 760 20 990 100" stroke-dasharray="2 12"/></g><path d="${lines}" stroke="#B42318" stroke-width="2" fill="none"/></svg>`+C.map(c=>`<button type="button" class="cd ${c.k==='trio'?'':c.k}" data-id="${c.id}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px" aria-label="${c.h1}${c.en?' '+c.en:''}">${face(c)}</button>`).join('');
+document.getElementById('tl').innerHTML=C.filter(c=>c.k==='era').map(c=>`<li><button type="button" data-id="${c.id}"><span class="num">${c.n}</span><span><b>${c.h1}</b><small>${c.yr}</small></span></button></li>`).join('');
+const view=document.getElementById('view'),stage=document.getElementById('stage');
+const fit=()=>{const w=view.clientWidth,s=Math.max(w/1536,.52);board.style.transform=`scale(${s})`;stage.style.width=1536*s+'px';stage.style.height=756*s+'px'};
+const ro=new ResizeObserver(fit);ro.observe(view);fit();
+const dlg=document.getElementById('dlg');let cur=null;
+const nbr=id=>L.filter(l=>l.includes(id)).map(l=>l[0]===id?l[1]:l[0]);
+const open=id=>{const c=by[id];cur=id;
+const pic=c.k==='per'?sil(c.f,72):c.k==='trio'?sil(0,48)+sil(0,48)+sil(0,48):'';
+document.getElementById('dh').innerHTML=`${pic?`<div style="display:flex;gap:4px;flex:none">${pic}</div>`:''}<div><h3 id="dt">${c.k==='con'&&c.h1==='نظام'?'نظام <bdi>Windows</bdi>':c.h1}</h3>${c.en&&c.k!=='con'?`<div class="en">${c.en}</div>`:c.k==='con'&&c.h1!=='نظام'?`<div class="en">${c.en}</div>`:''}${c.yr?`<div class="yr">${c.yr}</div>`:''}</div>`;
+document.getElementById('db').innerHTML=c.p.map(t=>`<p>${t}</p>`).join('');
+const n=nbr(id);document.getElementById('dl').innerHTML=n.length?'<span style="color:var(--mute);font-size:14px">مربوطة بخيط مع:</span>'+n.map(x=>`<button type="button" data-id="${x}">${by[x].h1==='نظام'?'Windows':by[x].h1}</button>`).join(''):'';
+if(!dlg.open)dlg.showModal();};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
+document.getElementById('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>
