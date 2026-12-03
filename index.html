@@ -31,7 +31,7 @@ h1{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.1;text-wrap:balance;fon
 </style>
 <header class="band"><div class="wrap">
 <h1>لوحة تطور الحاسوب</h1>
-<p class="sub">من التروس الميكانيكية إلى الذكاء الاصطناعي، في سبع مراحل. اضغط على أي بطاقة لتقرأ شرحها كاملاً.</p>
+<p class="sub">من التروس الميكانيكية إلى الذكاء الاصطناعي، في سبع مراحل. اضغط على أي بطاقة لتنقلب وتقرأ الشرح على ظهرها.</p>
 </div></header>
 
 <style>
@@ -73,18 +73,30 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.15}
 </div></section>
 
 <style>
-dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:88vh;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(10,20,30,.55)}
-.dh{display:flex;gap:16px;align-items:center;padding:20px 22px 12px;border-bottom:1px solid var(--line)}
-.dh h3{margin:0;font-size:26px;line-height:1.2}.dh .en{direction:ltr;text-align:right;color:var(--navy);font-weight:700}
-.dh .yr{color:var(--mute);font-size:15px}
-.db{padding:6px 22px 8px;overflow:auto}.db p{margin:10px 0}
-.df{display:flex;justify-content:space-between;gap:10px;padding:12px 22px 18px}
-.df button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.df .x{background:var(--navy);border-color:var(--navy);color:#fff}
-.db bdi,.dh .en,.dh bdi{color:light-dark(#1E3A5F,#9CC3F0)}
+.fl{perspective:1400px}
+dialog{border:0;padding:0;width:min(560px,94vw);max-height:none;background:transparent;overflow:visible}
+dialog::backdrop{background:rgba(10,20,30,.7)}
+.fi{position:relative;height:min(600px,76vh);transition:transform .6s;transform-style:preserve-3d}
+.fi.on{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column}
+.fr{background:#fff;color:#1F2430;align-items:center;justify-content:center;text-align:center;padding:28px;gap:8px;cursor:pointer}
+.fr.nv{background:var(--navy);color:#fff}
+.fr::before{content:"";position:absolute;top:14px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:var(--red);box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),0 3px 3px rgba(0,0,0,.35)}
+.fr h3{margin:6px 0 0;font-size:clamp(28px,6vw,38px);line-height:1.2;text-wrap:balance}
+.fr .en{direction:ltr;font-weight:700;font-size:19px;color:var(--navy)}.fr.nv .en{color:#D6E0EE}
+.fr .yr{font-size:16px;color:#4A5468}.fr.nv .yr{color:#FCD9C4}
+.fr .tip{position:absolute;bottom:14px;font-size:14px;color:#4A5468}.fr.nv .tip{color:#D6E0EE}
+.bk{transform:rotateY(180deg);background:var(--panel);color:var(--ink)}
+.bh{padding:18px 22px 10px;border-bottom:1px solid var(--line)}.bh h3{margin:0;font-size:24px;line-height:1.25}
+.bh .yr{color:var(--mute);font-size:14px}
+.bb{padding:2px 22px;overflow:auto;flex:1}.bb p{margin:10px 0}
+.bf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 22px 14px;border-top:1px solid var(--line)}
+.bf button,.ctl button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.ctl{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.ctl button{background:#fff;color:#1F2430;border:0;padding:0 22px}.ctl .x{background:var(--navy);color:#fff}
+.bb bdi,.bh bdi{color:light-dark(#1E3A5F,#9CC3F0)}
 </style>
-<dialog id="dlg" aria-labelledby="dt"><div class="dh" id="dh"></div><div class="db" id="db"></div><div class="df"><div id="dl" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"></div><button type="button" class="x" id="dx">إغلاق</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="fl"><div class="fi" id="fi"><div class="fa fr" id="fr"></div><div class="fa bk" id="bkf"><div class="bh" id="bh"></div><div class="bb" id="bb"></div><div class="bf" id="bf"></div></div></div></div><div class="ctl"><button type="button" id="ff">اقلب البطاقة</button><button type="button" class="x" id="dx">إغلاق</button></div></dialog>
 
 <footer class="band" style="padding-top:0"><div class="wrap" style="border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:14px">
 الصور على البطاقات تخيلية: ظل عام مع رمز لإنجاز كل شخصية. لوحة كلية تكنولوجيا المعلومات، جامعة الطفيلة التقنية.
@@ -127,7 +139,13 @@ const C=[
 {id:'www',k:'con',x:1270,y:640,w:150,h:64,h1:'الويب',en:'WWW',p:[`الإنترنت هو الشبكة نفسها، أما الويب فخدمة تعمل فوقها: صفحات مرتبطة ببعضها بروابط ${B('hyperlinks')}.`,`عندما تكتب عنواناً ${B('URL')} في المتصفح، يرسل طلب ${B('HTTP')} إلى الخادم ${B('server')}، فيرد بصفحة ${B('HTML')} يعرضها لك.`]},
 {id:'hinton',k:'per',x:1000,y:670,w:150,h:64,h1:'جيفري هينتون',en:'Geoffrey Hinton',yr:'وُلد 1947 · بريطانيا / كندا · عرّاب الذكاء الاصطناعي',p:[`آمن لعقود بالشبكات العصبية ${B('neural networks')} حين تخلّى عنها كثيرون، وساهم سنة 1986 في نشر خوارزمية ${B('backpropagation')}.`,`سنة 2012 فاز فريقه بشبكة ${B('AlexNet')} فانطلقت ثورة ${B('deep learning')}. نال ${B('Turing Award')} سنة 2018 و${B('Nobel')} الفيزياء سنة 2024.`]}
 ];
-const L=[['s1','e1'],['e1','babbage'],['e1','ada'],['s2','e2'],['e2','turing'],['s3','e3'],['e3','vn'],['s4','e4'],['e4','trio'],['e4','hopper'],['hopper','comp'],['s5','e5'],['e5','os'],['s6','e6'],['e6','cpu'],['e6','pc'],['e6','jobs'],['e6','gates'],['gates','win'],['s7','e7'],['e7','tbl'],['tbl','www'],['e7','hinton']];
+const SH=new Set(C.filter(c=>/^s\d$/.test(c.id)).map(c=>c.id));
+for(const id of SH){const s=by0(id),e=by0('e'+id[1]);e.p=e.p.concat(s.p);}
+function by0(id){return C.find(c=>c.id===id)}
+for(let i=C.length-1;i>=0;i--)if(SH.has(C[i].id))C.splice(i,1);
+for(const c of C)if(['e1','e2','e3','e4','babbage','ada','turing','vn','trio','hopper','comp'].includes(c.id))c.x-=150;
+{const pc=by0('pc');pc.k='con';pc.en='PC';}
+const L=[['s1','e1'],['e1','babbage'],['e1','ada'],['s2','e2'],['e2','turing'],['s3','e3'],['e3','vn'],['s4','e4'],['e4','trio'],['e4','hopper'],['hopper','comp'],['s5','e5'],['e5','os'],['s6','e6'],['e6','cpu'],['e6','pc'],['e6','jobs'],['e6','gates'],['gates','win'],['s7','e7'],['e7','tbl'],['tbl','www'],['e7','hinton']].filter(l=>!SH.has(l[0])&&!SH.has(l[1]));
 const A=[['e1','e2'],['e2','e3'],['e3','e4'],['e5','e6'],['e6','e7']];
 const by=Object.fromEntries(C.map(c=>[c.id,c]));
 const ctr=c=>[c.x+c.w/2,c.y+c.h/2];
@@ -143,19 +161,30 @@ return `${tag.sh}${c.bin?' <bdi style="font-size:11px;color:#C2410C">01000001</b
 const board=document.getElementById('board');
 const lines=L.map(([a,b])=>{const[p,q]=ctr(by[a]),[r,s]=ctr(by[b]);return `M${p} ${q}L${r} ${s}`}).join('');
 const arrows=A.map(([a,b])=>{const u=by[a],v=by[b],x=u.x+u.w/2;return `M${x} ${u.y+u.h+6}V${v.y-12}`}).join('');
-board.innerHTML=`<svg width="1536" height="756" viewBox="0 0 1536 756" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9" marker-end="url(#ah)"><path d="${arrows}"/><path d="M440 700C640 760 760 20 990 100" stroke-dasharray="2 12"/></g><path d="${lines}" stroke="#B42318" stroke-width="2" fill="none"/></svg>`+C.map(c=>`<button type="button" class="cd ${c.k==='trio'?'':c.k}" data-id="${c.id}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px" aria-label="${c.h1}${c.en?' '+c.en:''}">${face(c)}</button>`).join('');
+board.innerHTML=`<svg width="1536" height="756" viewBox="0 0 1536 756" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9" marker-end="url(#ah)"><path d="${arrows}"/><path d="M290 690C560 760 760 20 990 100" stroke-dasharray="2 12"/></g><path d="${lines}" stroke="#B42318" stroke-width="2" fill="none"/></svg>`+C.map(c=>`<button type="button" class="cd ${c.k==='trio'?'':c.k}" data-id="${c.id}" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px" aria-label="${c.h1}${c.en?' '+c.en:''}">${face(c)}</button>`).join('');
 document.getElementById('tl').innerHTML=C.filter(c=>c.k==='era').map(c=>`<li><button type="button" data-id="${c.id}"><span class="num">${c.n}</span><span><b>${c.h1}</b><small>${c.yr}</small></span></button></li>`).join('');
 const view=document.getElementById('view'),stage=document.getElementById('stage');
 const fit=()=>{const w=view.clientWidth,s=Math.max(w/1536,.52);board.style.transform=`scale(${s})`;stage.style.width=1536*s+'px';stage.style.height=756*s+'px'};
 const ro=new ResizeObserver(fit);ro.observe(view);fit();
 const dlg=document.getElementById('dlg');let cur=null;
 const nbr=id=>L.filter(l=>l.includes(id)).map(l=>l[0]===id?l[1]:l[0]);
-const open=id=>{const c=by[id];cur=id;
-const pic=c.k==='per'?sil(c.f,72):c.k==='trio'?sil(0,48)+sil(0,48)+sil(0,48):'';
-document.getElementById('dh').innerHTML=`${pic?`<div style="display:flex;gap:4px;flex:none">${pic}</div>`:''}<div><h3 id="dt">${c.k==='con'&&c.h1==='نظام'?'نظام <bdi>Windows</bdi>':c.h1}</h3>${c.en&&c.k!=='con'?`<div class="en">${c.en}</div>`:c.k==='con'&&c.h1!=='نظام'?`<div class="en">${c.en}</div>`:''}${c.yr?`<div class="yr">${c.yr}</div>`:''}</div>`;
-document.getElementById('db').innerHTML=c.p.map(t=>`<p>${t}</p>`).join('');
-const n=nbr(id);document.getElementById('dl').innerHTML=n.length?'<span style="color:var(--mute);font-size:14px">مربوطة بخيط مع:</span>'+n.map(x=>`<button type="button" data-id="${x}">${by[x].h1==='نظام'?'Windows':by[x].h1}</button>`).join(''):'';
-if(!dlg.open)dlg.showModal();};
+const nm=c=>c.id==='win'?'نظام <bdi>Windows</bdi>':c.h1;
+const fi=document.getElementById('fi'),fr=document.getElementById('fr'),bkf=document.getElementById('bkf');
+const flip=on=>{fi.classList.toggle('on',on);fr.inert=on;bkf.inert=!on;document.getElementById('ff').textContent=on?'الوجه الأمامي':'اقلب البطاقة'};
+let ft=0;
+const open=id=>{const c=by[id];cur=id;clearTimeout(ft);
+const pic=c.k==='per'?sil(c.f,140):c.k==='trio'?sil(0,90)+sil(0,90)+sil(0,90):'';
+const nv=c.k==='era'||c.k==='ttl';
+fr.className='fa fr'+(nv?' nv':'');
+fr.innerHTML=(c.k==='era'?`<span class="tg" style="background:var(--clay);color:#fff;font-size:15px">المرحلة ${c.n} من 7</span>`:c.k==='con'?'<span class="tg c" style="font-size:15px">مفهوم</span>':c.k==='per'||c.k==='trio'?'<span class="tg p" style="font-size:15px">شخصية</span>':'')+(pic?`<div style="display:flex;gap:6px;justify-content:center">${pic}</div>`:'')+`<h3 id="dt">${nm(c)}</h3>${c.en&&c.id!=='win'?`<div class="en">${c.en}</div>`:''}${c.yr?`<div class="yr">${c.yr}</div>`:''}<span class="tip">اضغط على البطاقة لتقرأ ما على ظهرها</span>`;
+document.getElementById('bh').innerHTML=`<h3>${nm(c)}</h3>${c.yr?`<div class="yr">${c.yr}</div>`:''}`;
+document.getElementById('bb').innerHTML=c.p.map(t=>`<p>${t}</p>`).join('');
+const n=nbr(id);document.getElementById('bf').innerHTML=n.length?'<span style="color:var(--mute);font-size:14px">مربوطة بخيط مع:</span>'+n.map(x=>`<button type="button" data-id="${x}">${nm(by[x])}</button>`).join(''):'';
+document.getElementById('bb').scrollTop=0;flip(false);
+if(!dlg.open)dlg.showModal();
+ft=setTimeout(()=>flip(true),matchMedia('(prefers-reduced-motion:reduce)').matches?0:700);};
+fr.addEventListener('click',()=>{clearTimeout(ft);flip(true)});
+document.getElementById('ff').addEventListener('click',()=>{clearTimeout(ft);flip(!fi.classList.contains('on'))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
 document.getElementById('dx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
